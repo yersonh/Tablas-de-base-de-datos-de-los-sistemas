@@ -1,0 +1,29 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('tarea_compromisos', function (Blueprint $table) {
+            $table->id();
+            $table->unsignedBigInteger('evento_id');
+            $table->unsignedBigInteger('persona_id');
+            $table->text('descripcion');
+            $table->date('fecha_limite')->nullable();
+            $table->enum('estado', ['pendiente', 'realizado', 'cancelado'])->default('pendiente');
+            $table->timestamps();
+
+            $table->foreign('evento_id')->references('id')->on('eventos')->onDelete('cascade');
+            $table->foreign('persona_id')->references('id')->on('personas')->onDelete('cascade');
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('tarea_compromisos');
+    }
+};
